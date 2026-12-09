@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#202f32">
+<title>Tide Commons · WebXR</title>
+<link rel="stylesheet" href="./css/style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.179.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.179.1/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header><div><p class="label">AYDA PARLAKDAG / SOUTH STREET SEAPORT</p><h1>Tide Commons <span>VR</span></h1></div><a href="./atlas.html">Open architectural atlas ↗</a></header>
+<main>
+<section id="viewport" aria-label="Interactive first-person architectural scene">
+<div class="view-caption"><span id="sceneTitle">Sediment Architecture</span><span>1:70 / EYE LEVEL</span></div>
+<div id="reticle" aria-hidden="true">+</div>
+</section>
+<aside aria-label="Scene and movement controls">
+<div class="controls">
+<button id="enterVR" class="primary" disabled>Enter VR</button>
+<button id="startCamera" disabled>Start Camera</button>
+<button id="stopCamera" disabled>Stop Camera</button>
+<button id="reset" disabled>Reset Position</button>
+</div>
+<div class="settings"><label for="scene">Scene</label><select id="scene"><option value="sediment">Sediment Architecture</option><option value="test">Locomotion test</option></select>
+<label for="band">Sediment state</label><select id="band"><option value="seed">Installed bed</option><option value="deposit">Deposition</option><option value="scour">Scour</option></select></div>
+<p id="status" role="status" aria-live="polite">Loading the 3D scene…</p>
+<dl class="debug" aria-label="Tracking diagnostics">
+<dt>XR session</dt><dd id="xrState">Checking</dd><dt>Hand tracking</dt><dd id="tracking">Off</dd>
+<dt>Active hand</dt><dd id="activeHand">—</dd><dt>Pinch</dt><dd id="pinch">None</dd>
+<dt>Forward speed</dt><dd id="speed">0.00 m/s</dd><dt>Yaw speed</dt><dd id="yaw">0°/s</dd>
+<dt>Model scale</dt><dd>1:70</dd><dt>FPS</dt><dd id="fps">—</dd>
+</dl>
+<div id="cameraPreview" class="preview" hidden><video id="video" playsinline muted></video><canvas id="landmarks" aria-label="Desktop hand landmarks"></canvas></div>
+<details open><summary>Movement</summary>
+<dl class="keys"><dt>Thumb + index</dt><dd>Walk forward</dd><dt>Thumb + pinky</dt><dd>Turn right</dd><dt>Thumb + ring</dt><dd>Turn left</dd><dt>Release</dt><dd>Stop</dd></dl>
+<p>Desktop fallback: W / ↑ forward, A / ← left, D / → right. Drag the view to look.</p>
+</details>
+</aside>
+</main>
+<noscript>This experience needs JavaScript and WebGL 2.</noscript>
+<script type="module">
+import('./js/main.js').catch(error=>{
+ console.error(error);
+ document.getElementById('status').textContent='The 3D experience could not load. Check WebGL 2, HTTPS and access to cdn.jsdelivr.net, then reload.';
+});
+</script>
+</body>
+</html>
